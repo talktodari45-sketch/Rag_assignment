@@ -59,12 +59,13 @@ uv run python test_script.py
 
 Writes `test_output.txt` with responses for all 10 test queries plus a multi-turn memory test.
 
-**Docker (optional)**
+## Screenshots
 
-```bash
-docker build -t shopeasy-agent .
-docker run --env-file .env -p 8000:8000 shopeasy-agent
-```
+### FastAPI `POST /chat` (Swagger UI)
+![API Chat](screenshots/api_swagger_chat.png)
+
+### Streamlit UI
+![Streamlit UI](screenshots/streamlit_ui.png)
 
 ---
 
