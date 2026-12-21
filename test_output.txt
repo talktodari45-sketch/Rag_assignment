@@ -1,0 +1,102 @@
+=== test_1 ===
+User: What is the return policy for electronics?
+Assistant: ShopEasy’s return policy for electronics is:
+
+- **Return window:** You can return electronics within **7 days of delivery**.  
+- **Condition:** Items must be **unused** and in their **original packaging**.  
+- **Refund:** Refunds are credited to the original payment method within **5‑7 business days** after the item is picked up.
+
+(Reference: *return_policy.md*)
+Tools Used: ['search_policy_documents']
+Documents Used: ['return_policy.md', 'shipping_policy.md', 'warranty_policy.md']
+
+=== test_2 ===
+User: Where is my order ORD1002?
+Assistant: Your order **ORD1002** is currently **shipped** via **BlueDart** and is expected to be delivered on **2026‑12‑22**. If you need any further assistance, just let me know!
+Tools Used: ['get_order_details']
+Documents Used: []
+
+=== test_3 ===
+User: I want to return ORD1001, the earbuds don't fit well.
+Assistant: Your return request has been created successfully.
+
+- **Return Request ID:** RET1001  
+- **Order ID:** ORD1001 (Wireless Earbuds)  
+- **Reason:** Earbuds don’t fit well  
+
+The items are eligible for return under our policy (electronics can be returned within 7 days of delivery, unused and in original packaging)【return_policy.md】. A pickup will be arranged, and the refund will be credited to your original payment method within 5‑7 business days after the item is received.
+
+If you need anything else—such as scheduling the pickup or checking the status of this return—just let me know!
+Tools Used: ['check_return_eligibility', 'search_policy_documents', 'create_return_request']
+Documents Used: ['return_policy.md', 'shipping_policy.md', 'warranty_policy.md']
+
+=== test_4 ===
+User: Please return my order ORD1003.
+Assistant: I’m sorry, but ORD1003 can’t be returned.
+
+According to our **return_policy.md**, electronics are only eligible for return within 7 days of delivery, must be unused, and remain in their original packaging. ORD1003 was delivered on 2026‑12‑01, which is 19 days ago, so it falls outside the allowed return window.
+
+If you have any other questions or need assistance with a different order, please let me know!
+Tools Used: ['create_return_request']
+Documents Used: []
+
+=== test_5 ===
+User: Can I return ORD1004?
+Assistant: Yes, **ORD1004** (a Cotton T‑Shirt) is eligible for return. It was delivered 12 days ago, which is within the 15‑day return window for clothing items as long as the tags remain attached【return_policy.md】.
+
+Would you like me to create a return request for this order? If so, please let me know the reason for the return (or I can use “Customer requested return”).
+Tools Used: ['check_return_eligibility', 'search_policy_documents']
+Documents Used: ['return_policy.md', 'shipping_policy.md', 'warranty_policy.md']
+
+=== test_6 ===
+User: Return ORD1005 please.
+Assistant: I’m sorry, but **ORD 1005 is not eligible for a return**.
+
+- The order contains a phone case priced at ₹399.  
+- According to our return policy, accessories priced below ₹500 are non‑returnable (see *return_policy.md*).
+
+If you have any other orders you’d like to return or need further assistance, just let me know!
+Tools Used: ['check_return_eligibility']
+Documents Used: []
+
+=== test_7 ===
+User: Is water damage covered under warranty for my smartwatch ORD1003?
+Assistant: The warranty for electronics (including your smartwatch) does **not** cover physical damage such as water damage.
+
+**Source:** warranty_policy.md – “Physical damage and water damage are not covered under warranty.”
+Tools Used: ['get_order_details', 'search_policy_documents']
+Documents Used: ['return_policy.md', 'shipping_policy.md', 'warranty_policy.md']
+
+=== test_8 ===
+User: I want to return my order.
+Assistant: Sure, I can help with that. Could you please provide the order ID (e.g., ORD1234) for the purchase you’d like to return?
+Tools Used: []
+Documents Used: []
+
+=== test_9 ===
+User: Where is ORD9999?
+Assistant: I’m sorry, but I couldn’t find any order with the ID **ORD9999** in our system. Could you double‑check the order number and let me know the correct one? I’ll be happy to look it up for you.
+Tools Used: ['get_order_details']
+Documents Used: []
+
+=== test_10 ===
+User: Who won the cricket match yesterday?
+Assistant: I’m sorry, but I can only help with questions related to ShopEasy orders, returns, shipping, or warranty. If you have any of those, feel free to let me know!
+Tools Used: []
+Documents Used: []
+
+=== Extra Multi-Turn Memory Test ===
+User Turn 1: I want to return my order.
+Assistant Turn 1: Sure, I can help with that. Could you please provide the order ID (e.g., ORD1234) and let me know the reason for the return? This will let me check eligibility and create the return request for you.
+User Turn 2: It is ORD1004 and it is too small.
+Assistant Turn 2: Your return request has been created successfully.
+
+- **Return Request ID:** RET1002  
+- **Order ID:** ORD1004  
+- **Item:** Cotton T‑Shirt  
+- **Reason:** Too small  
+
+The item is eligible for return (within the 15‑day window). A pickup will be arranged, and once we receive the item, the refund will be credited to your original payment method within 5‑7 business days.
+
+If you have any other questions or need further assistance, just let me know!
+Tools Used Turn 2: ['check_return_eligibility', 'create_return_request']
