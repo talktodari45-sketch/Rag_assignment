@@ -83,7 +83,7 @@ def chat_with_agent(session_id: str, message: str) -> dict:
     docs_used: list[str] = []
     if "search_policy_documents" in logger.tools_used:
         _, sources = retrieve_policy(message, k=3)
-        docs_used = sources
+        docs_used = [s for s in sources if s in final_msg] or sources
 
     return {
         "response": final_msg,
